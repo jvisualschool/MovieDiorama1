@@ -1,0 +1,23 @@
+# System & OS
+.DS_Store
+.AppleDouble
+.LSOverride
+Thumbs.db
+
+# Sensitive Information
+.env
+AWS.txt
+SSHkey.pem
+*.pem
+*.key
+
+# PHP
+vendor/
+
+# User Uploads (Generated Images)
+uploads/*
+!uploads/.gitkeep
+
+# Logs
+error_log
+access_log

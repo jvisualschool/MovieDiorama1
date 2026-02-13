@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DIORAMA1 | AI Miniature Generator</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+
+<body>
+    <div class="background-globes">
+        <div class="globe globe-1"></div>
+        <div class="globe globe-2"></div>
+        <div class="globe globe-3"></div>
+    </div>
+
+    <div class="container">
+        <header>
+            <h1>DIORAMA<span class="highlight">1</span></h1>
+            <p class="subtitle">Turn any movie into a 3D isometric miniature masterpiece.</p>
+            <button id="galleryToggle" class="btn-gallery" onclick="toggleGallery()">
+                <i class="fas fa-images"></i> Gallery
+            </button>
+        </header>
+
+        <main>
+            <div class="input-section card">
+                <div class="input-group">
+                    <i class="fas fa-film icon"></i>
+                    <input type="text" id="movieTitle" placeholder="Enter Movie Title (e.g. Inception, Harry Potter...)"
+                        autocomplete="off">
+                    <button id="generateBtn" class="btn-primary">
+                        <span>Generate</span>
+                        <i class="fas fa-wand-magic-sparkles"></i>
+                    </button>
+                </div>
+                <div class="quick-picks">
+                    <button class="pick-btn" data-movie="Inception">🌀 Inception</button>
+                    <button class="pick-btn" data-movie="Harry Potter">⚡ Harry Potter</button>
+                    <button class="pick-btn" data-movie="Interstellar">🚀 Interstellar</button>
+                    <button class="pick-btn" data-movie="Spirited Away">🏯 Spirited Away</button>
+                    <button class="pick-btn" data-movie="The Grand Budapest Hotel">🏨 Grand Budapest</button>
+                    <button class="pick-btn" data-movie="Star Wars">⭐ Star Wars</button>
+                </div>
+            </div>
+
+            <div id="statusSection" class="status-section hidden">
+                <div class="step step-1">
+                    <div class="step-icon"><i class="fas fa-pen-nib"></i></div>
+                    <div class="step-content">
+                        <h3>Gemini 3 Flash Preview</h3>
+                        <p id="promptText" class="typing-text">Initializing creative engine...</p>
+                    </div>
+                    <div class="loader-line" id="loader1"></div>
+                </div>
+
+                <div class="step step-2 disabled" id="step2">
+                    <div class="step-icon"><i class="fas fa-cube"></i></div>
+                    <div class="step-content">
+                        <h3>Nano Banana Pro</h3>
+                        <p id="imageStatus">Waiting for prompt...</p>
+                    </div>
+                    <div class="loader-cube hidden" id="loader2">
+                        <div class="cube">
+                            <div class="side"></div>
+                            <div class="side"></div>
+                            <div class="side"></div>
+                            <div class="side"></div>
+                            <div class="side"></div>
+                            <div class="side"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="resultSection" class="result-section hidden">
+                <div class="image-card glass-panel">
+                    <div class="image-wrapper">
+                        <img id="finalImage" src="" alt="Generated Diorama">
+                        <div class="overlay"></div>
+                    </div>
+                    <div class="actions">
+                        <button class="btn-secondary" onclick="downloadImage()"><i class="fas fa-download"></i> Download
+                            4K</button>
+                        <button class="btn-secondary" onclick="shareImage()"><i class="fas fa-share-alt"></i>
+                            Share</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Gallery Section -->
+            <div id="gallerySection" class="gallery-section hidden">
+                <div class="gallery-header">
+                    <h2><i class="fas fa-images"></i> Diorama Gallery</h2>
+                    <span id="galleryCount" class="gallery-count"></span>
+                </div>
+                <div id="galleryGrid" class="gallery-grid">
+                    <p class="gallery-loading">Loading...</p>
+                </div>
+            </div>
+        </main>
+
+        <!-- Lightbox Modal -->
+        <div id="lightbox" class="lightbox hidden" onclick="closeLightbox(event)">
+            <div class="lightbox-content">
+                <button class="lightbox-close" onclick="closeLightbox()"><i class="fas fa-times"></i></button>
+                <img id="lightboxImg" src="" alt="">
+                <div class="lightbox-info">
+                    <h3 id="lightboxTitle"></h3>
+                    <p id="lightboxPrompt"></p>
+                    <span id="lightboxDate" class="lightbox-date"></span>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p>Powered by <span class="tech">Gemini 3</span> & <span class="tech">Nano Banana Pro</span></p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
